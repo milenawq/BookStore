@@ -65,14 +65,6 @@ namespace BookStore.Repositories
             }
         }
 
-        public async Task<IEnumerable<Book>> GetAllBooksAsync()
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.ToListAsync();
-            }
-        }
-
         public async Task<IEnumerable<Book>> GetAllBooksWithAuthorsAsync()
         {
             using (ApplicationContext context = Program.DbContext())
@@ -97,44 +89,5 @@ namespace BookStore.Repositories
             }
         }
 
-        public async Task<Book> GetBookWithAuthorsAndReviewAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.Include(e => e.Authors).Include(e => e.Reviews).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
-
-        public async Task<Book> GetBookWithAuthorsAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.Include(e => e.Authors).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
-
-        public async Task<Book> GetBookWithCategoryAndAuthorsAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.Include(e => e.Category).Include(e => e.Authors).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
-
-        public async Task<Book> GetBookWithPromotionAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.Include(e => e.Promotion).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
-
-        public async Task<Book> GetBooksWithAuthorsAndReviewAndCategoryAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Books.Include(e => e.Category).Include(e => e.Authors).Include(e => e.Reviews).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
     }
 }

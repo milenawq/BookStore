@@ -64,29 +64,5 @@ namespace BookStore.Repositories
                 }
             }
         }
-
-        public async Task<Order> GetOrderWithOrderLinesAndBooksAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Orders.Include(e => e.Lines).ThenInclude(e => e.Book).ThenInclude(e => e.Promotion).FirstOrDefaultAsync(e => e.Id == id);
-            }
-        }
-
-        public async Task<IEnumerable<Order>> GetAllOrdersByNameAsync(string name)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Orders.Where(e => e.CustomerName.Contains(name)).ToListAsync();
-            }
-        }
-
-        public async Task<IEnumerable<Order>> GetAllOrdersByAddressAsync(string address)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Orders.Where(e => e.Address.Contains(address)).ToListAsync();
-            }
-        }
     }
 }

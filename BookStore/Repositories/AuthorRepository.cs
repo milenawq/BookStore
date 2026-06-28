@@ -18,37 +18,11 @@ namespace BookStore.Repositories
             }
         }
 
-        public async Task DeleteAuthorAsync(Author author)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                context.Authors.Remove(author);
-                await context.SaveChangesAsync();
-            }
-        }
-
-        public async Task EditAuthorAsync(Author author)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                context.Authors.Update(author);
-                await context.SaveChangesAsync();
-            }
-        }
-
         public async Task<IEnumerable<Author>> GetAllAuthorsAsync()
         {
             using (ApplicationContext context = Program.DbContext())
             {
                 return await context.Authors.ToListAsync();
-            }
-        }
-
-        public async Task<Author> GetAuthorWhithBooksAsync(int id)
-        {
-            using (ApplicationContext context = Program.DbContext())
-            {
-                return await context.Authors.Include(e => e.Books).FirstOrDefaultAsync(e => e.Id == id);
             }
         }
 
